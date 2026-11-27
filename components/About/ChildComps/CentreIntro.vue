@@ -344,7 +344,8 @@ const goInstagram = (type: string) => {
             {{ $t('pages.about_us.profile_centent.profile_group_hema') }}
             <img
               class="mianImg"
-              src="https://statichk.cmermedical.com/opd/person/person_ok1.webp"
+              src="https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-aboutus-like.webp"
+              loading="lazy"
               :title="
                 locale == 'zh-hk'
                   ? '希瑪眼科中心_眼科医生'

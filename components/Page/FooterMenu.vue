@@ -296,8 +296,9 @@ let drawer = ref(false)
     </client-only>
     <div class="footerImg">
       <img
-        src="https://statichk.cmermedical.com/opd/2025/index/09/01j8y4yx2h7p5d1kq4sm3r9n8k.webp"
-        alt=""
+        src="https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-footer.webp"
+        alt="希瑪眼睛健康大使"
+        loading="lazy"
       />
     </div>
   </div>
@@ -433,6 +434,9 @@ let drawer = ref(false)
     bottom: 0;
     right: -3vw;
     width: 55%;
+    img {
+      width: 100%;
+    }
   }
 }
 .drawerIn {
@@ -456,13 +460,15 @@ let drawer = ref(false)
       z-index: 0;
       right: 5vw;
       bottom: 0;
+      width: 40%;
     }
   }
 }
 @media screen and (min-width: 1200px) {
   .footerMenu {
     .footerImg {
-      max-width: 32vw;
+      max-width: 600px;
+      width: 30%;
     }
   }
 }
@@ -470,7 +476,6 @@ let drawer = ref(false)
   .footerMenu {
     .footerImg {
       right: 8vw;
-      max-width: 25vw;
     }
   }
 }

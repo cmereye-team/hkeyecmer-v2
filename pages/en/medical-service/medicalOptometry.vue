@@ -425,7 +425,7 @@ const bannerData = {
     <!-- 表单 -->
     <div class="fromTable">
       <FormFooterInfo :bg="`background:${backgd[0]}background:${backgd[1]}background:${backgd[2]}`"
-        :co="`color:${'#bcd09c;'}`" :formbgimg="'https://statichk.cmermedical.com/imgs/2024/04/2894df9b213b8a17.png'" />
+        :co="`color:${'#bcd09c;'}`" :formbgimg="'https://statichk.cmermedical.com/imgs/2024/04/2894df9b213b8a17.webp'" />
     </div>
     <PageFooterMenu />
   </div>

@@ -127,7 +127,7 @@ const toTestPage = (_id: string) => {
       <div class="eyesight-remark">
         <!-- 本網站提供的視力測試只是初步評估測試者的視力，如果您有任何眼睛不適的症狀，應盡快尋求眼科專科醫生檢查及治療。 -->
         <div class="eyesight-remark-in">
-          <img src="https://statichk.cmermedical.com/opd/imgs/914738d8159c2150.webp" alt=""/>
+          <img src="https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-eyesight-tips.webp" alt="希瑪眼睛健康大使"/>
           本網站提供的視力測試只是初步評估測試者的視力，<br />如果您有任何眼睛不適的症狀，<br />應盡快尋求眼科專科醫生檢查及治療。
         </div>
       </div>
@@ -240,6 +240,7 @@ const toTestPage = (_id: string) => {
         position: absolute;
         left: -80px;
         bottom: -15px;
+        max-width: 168px;
       }
     }
   }

@@ -16,6 +16,7 @@ const newVersionPaths = new Set([
   '/medical-service/Retinal-tear-and-detachment',
   '/medical-service/diabetic-retinopathy',
   '/eyecmer-ct',
+  '/eyecmer-cwb',
 ])
 
 // 统一路径格式，兼容末尾斜杠和大小写

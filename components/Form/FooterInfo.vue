@@ -9,25 +9,27 @@ const locale = useState<string>('locale.setting')
 const getAttributionPayload = (): string => {
   // 1. 严格环境守卫：如果是 SSR/Prerender，或服务端未挂载 window，立即返回空字符串
   if (process.server || typeof window === 'undefined') {
-    return '';
+    return ''
   }
 
   // 2. 确保只在客户端真正运行时才读取 BOM API
-  const currentUrl = window.location.href;
-  const currentPath = window.location.pathname;
+  const currentUrl = window.location.href
+  const currentPath = window.location.pathname
 
-  let firstLanding = currentUrl;
-  let pageTrail: string[] = [currentPath];
-  let finalGclid = '';
+  let firstLanding = currentUrl
+  let pageTrail: string[] = [currentPath]
+  let finalGclid = ''
 
   try {
-    firstLanding = localStorage.getItem('_first_landing_url') || currentUrl;
-    pageTrail = JSON.parse(localStorage.getItem('_page_trail') || '[]');
-    finalGclid = localStorage.getItem('_cmer_gclid') || '';
+    firstLanding = localStorage.getItem('_first_landing_url') || currentUrl
+    pageTrail = JSON.parse(localStorage.getItem('_page_trail') || '[]')
+    finalGclid = localStorage.getItem('_cmer_gclid') || ''
   } catch (e) {}
 
-  return `【當前頁面】${currentUrl} | 【初始來源】${firstLanding} | 【gclid】${finalGclid || '無'} | 【軌跡】${pageTrail.join(' ➡ ')}`;
-};
+  return `【當前頁面】${currentUrl} | 【初始來源】${firstLanding} | 【gclid】${
+    finalGclid || '無'
+  } | 【軌跡】${pageTrail.join(' ➡ ')}`
+}
 
 const cities = computed(() => [
   t('components.footerInfo.Instagram'),
@@ -138,7 +140,9 @@ const commitToCms = async () => {
   _formData.append('email', ruleForm.email)
   _formData.append('content', ruleForm.desc)
   // _formData.append('ly', location.href)
-  const attributionSource = getAttributionPayload() || (typeof window !== 'undefined' ? window.location.href : '');
+  const attributionSource =
+    getAttributionPayload() ||
+    (typeof window !== 'undefined' ? window.location.href : '')
   _formData.append('ly', attributionSource)
   _formData.append(
     'dz',
@@ -203,7 +207,8 @@ defineProps({
   formbgimg: {
     type: String,
     default:
-      'https://statichk.cmermedical.com/opd/2025/index/09/01j8y4yx2h7p5d1kq4sm3r9n8g.webp',
+      // 'https://statichk.cmermedical.com/opd/2025/index/09/01j8y4yx2h7p5d1kq4sm3r9n8g.webp',
+      'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-appointment-form.webp',
   },
   infoTextColor: {
     type: String,
@@ -333,7 +338,8 @@ const disabledDate = (time: Date) => {
     z-index: 0;
     bottom: 0;
     left: 7%;
-    max-width: 40%;
+    width: 20%;
+    max-width: 672px;
   }
   & > div {
     background: rgba(0, 0, 0, 0);
@@ -548,18 +554,17 @@ const disabledDate = (time: Date) => {
     // color: #fff;
   }
 }
-
+@media screen and (min-width: 1280px) {
+  .form .formbgimg {
+    width: 25%;
+    left: 0;
+  }
+}
 @media screen and (min-width: 1920px) {
   .form {
     .formbgimg {
+      width: 35%;
       left: calc((100% - 1920px) / 2 + (1920px / 100));
-    }
-  }
-}
-@media screen and (min-width: 1921px) {
-  .form {
-    .formbgimg {
-      max-width: 30vw;
     }
   }
 }
