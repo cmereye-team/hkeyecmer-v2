@@ -32,37 +32,37 @@ const backgd = [
 ]
 const eyeCenterImgList = [
   {
-    img: 'https://www.youtube.com/embed/awIratLWirM',
+    img: 'https://www.youtube.com/embed/awIratLWirM?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/X4y9Rc9D0Rs',
+    img: 'https://www.youtube.com/embed/X4y9Rc9D0Rs?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/Yzj9HtlRLwM',
+    img: 'https://www.youtube.com/embed/Yzj9HtlRLwM?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/0Hscxb-v_Ig',
+    img: 'https://www.youtube.com/embed/0Hscxb-v_Ig?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/F5fdrLskDdc',
+    img: 'https://www.youtube.com/embed/F5fdrLskDdc?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/Jt0fmKmfiIU',
+    img: 'https://www.youtube.com/embed/Jt0fmKmfiIU?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/fDo35wPIcBw',
+    img: 'https://www.youtube.com/embed/fDo35wPIcBw?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/8ip-wGoPqmQ',
+    img: 'https://www.youtube.com/embed/8ip-wGoPqmQ?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/h6H16bsZRAE',
+    img: 'https://www.youtube.com/embed/h6H16bsZRAE?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/zbYpdLZtL0c',
+    img: 'https://www.youtube.com/embed/zbYpdLZtL0c?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/Ds5NBkrQLXo',
+    img: 'https://www.youtube.com/embed/Ds5NBkrQLXo?enablejsapi=1',
   },
 ]
 // 白內障形成的成因
@@ -452,6 +452,15 @@ const goWhatsApp = () => {
 // 拨打电话
 const callTel = () => {
   location.href = 'tel: +852 3956 2025'
+}
+// 切换视频时暂停所有 YouTube iframe
+const pauseAllVideos = () => {
+  document.querySelectorAll('.video-swiper iframe').forEach((iframe) => {
+    ;(iframe as HTMLIFrameElement).contentWindow?.postMessage(
+      '{"event":"command","func":"pauseVideo","args":""}',
+      '*'
+    )
+  })
 }
 const bannerData = {
   pcSrc: 'https://statichk.cmermedical.com/imgs/2023/10/172f81e3e63cc3e4.png',
@@ -878,59 +887,83 @@ const bannerData = {
             </ul>
           </div>
         </div>
-        <div>
-          <!-- pc端 -->
+        <div class="video-wrapper">
           <Swiper
-            class="carouselExampleFade d-lg-none"
-            :modules="[Autoplay]"
-            :pagination="{ clickable: true }"
-            :space-between="10"
-            :slides-per-view="3"
+            class="video-swiper overflow-hidden"
+            :modules="[Autoplay, Pagination, Navigation]"
             :loop="true"
-            :autoplay="{
-              delay: 5000,
-              pauseOnMouseEnter: true, // 鼠标悬停时暂停
-              disableOnInteraction: false,
-            }"
-          >
-            <SwiperSlide v-for="(slide, idx) in eyeCenterImgList" :key="idx">
-              <div class="eyeList">
-                <iframe
-                  :src="slide.img"
-                  frameborder="0"
-                  width="560"
-                  height="350"
-                  style="margin: 0 auto"
-                  allowfullscreen
-                >
-                </iframe>
-              </div>
-            </SwiperSlide>
-          </Swiper>
-          <!-- 移动端 -->
-          <Swiper
-            class="carouselExampleFade d-none d-lg-block"
-            :navigation="true"
-            :modules="[Autoplay, Navigation]"
-            :pagination="{ clickable: true }"
-            :space-between="0"
             :slides-per-view="1"
-            :loop="true"
+            :watch-overflow="true"
+            :centered-slides="true"
+            :space-between="10"
+            :autoplay="{
+              delay: 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }"
+            :navigation="{
+              nextEl: '.video-button-next',
+              prevEl: '.video-button-prev',
+            }"
+            :pagination="{
+              el: '.video-pagination',
+              clickable: true,
+            }"
+            :breakpoints="{
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+                centeredSlides: false,
+              },
+              1024: {
+                slidesPerView: 3,
+                spaceBetween: 40,
+                centeredSlides: false,
+              },
+            }"
+            @slide-change="pauseAllVideos"
           >
             <SwiperSlide v-for="(slide, idx) in eyeCenterImgList" :key="idx">
               <div class="eyeList">
                 <iframe
                   :src="slide.img"
                   frameborder="0"
-                  width="560"
-                  height="350"
-                  style="margin: 0 auto"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen
-                >
-                </iframe>
+                  title="Cataract patient testimonial video"
+                ></iframe>
               </div>
             </SwiperSlide>
           </Swiper>
+          <div class="video-button video-button-prev" title="上一個">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="6"
+              height="10"
+              viewBox="0 0 6 10"
+              fill="none"
+            >
+              <path
+                d="m5.691 8.8-.924.956L0 4.803 4.63 0l.92.956-3.705 3.847z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="video-button video-button-next" title="下一個">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="6"
+              height="10"
+              viewBox="0 0 6 10"
+              fill="none"
+            >
+              <path
+                d="M0 .956.924 0l4.767 4.953-4.63 4.803-.92-.956 3.705-3.847z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="video-pagination"></div>
         </div>
       </div>
       <!-- 白內障會引起哪些症狀？ -->
@@ -1491,6 +1524,106 @@ const bannerData = {
   }
   .d-lg-none {
     display: none;
+  }
+}
+
+/* Video swiper - unified nav & pagination */
+.video-wrapper {
+  padding: 0 36px;
+  margin: 0 auto;
+  position: relative;
+  max-width: 1530px;
+}
+.video-wrapper .video-swiper {
+  width: 100%;
+}
+.video-wrapper .eyeList {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+.video-wrapper .eyeList iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.video-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #29c384;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.2s, background-color 0.2s;
+  &:hover {
+    background-color: #22a86f;
+  }
+}
+.video-button svg {
+  width: 6px;
+  height: auto;
+  color: #fff;
+}
+.video-button-prev {
+  left: 4px;
+}
+.video-button-next {
+  right: 4px;
+}
+.video-pagination {
+  position: absolute;
+  top: auto;
+  left: 0;
+  bottom: -32px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+.video-pagination :deep(.swiper-pagination-bullet) {
+  margin: 0 4px !important;
+  background: #c4c4c4;
+  opacity: 1;
+}
+.video-pagination :deep(.swiper-pagination-bullet-active) {
+  background-color: #29c384;
+}
+@media screen and (min-width: 1024px) {
+  .video-wrapper {
+    max-width: 1110px;
+    padding: 0 80px;
+  }
+  .video-button {
+    width: 48px;
+    height: 48px;
+  }
+  .video-button svg {
+    width: 14px;
+  }
+  .video-pagination {
+    bottom: -44px;
+  }
+}
+#fatorArr > .video-wrapper {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+@media screen and (max-width: 767px) {
+  .video-wrapper {
+    padding: 0 28px;
   }
 }
 body {
@@ -3963,14 +4096,11 @@ body {
         }
       }
     }
-    & > div:nth-child(4) {
-      display: flex;
-      justify-content: center;
-      margin-top: 100px;
-      iframe {
-        height: 202.5px;
-        width: 360px;
-      }
+    & > div:nth-child(4),
+    & > .video-wrapper {
+      display: block;
+      margin-top: 60px;
+      margin-bottom: 80px;
     }
   }
   & > #symptomArr {
@@ -5244,14 +5374,11 @@ body {
           }
         }
       }
-      & > div:nth-child(4) {
-        margin-top: 100px;
-        display: flex;
-        justify-content: center;
-        iframe {
-          width: 360px;
-          height: calc(315 / 560 * 360px);
-        }
+      & > div:nth-child(4),
+      & > .video-wrapper {
+        margin-top: 40px;
+        margin-bottom: 50px;
+        display: block;
       }
     }
     & > #symptomArr {
