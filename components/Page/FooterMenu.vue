@@ -436,6 +436,7 @@ let drawer = ref(false)
     width: 55%;
     img {
       width: 100%;
+      max-width: 600px;
     }
   }
 }
@@ -467,15 +468,9 @@ let drawer = ref(false)
 @media screen and (min-width: 1200px) {
   .footerMenu {
     .footerImg {
-      max-width: 600px;
       width: 30%;
-    }
-  }
-}
-@media screen and (min-width: 1921px) {
-  .footerMenu {
-    .footerImg {
-      right: 8vw;
+      max-width: 340px;
+      right: calc((100% - 1080px) / 2);
     }
   }
 }
@@ -582,7 +577,9 @@ let drawer = ref(false)
       }
     }
     .footerImg {
-      display: none;
+      // display: none;
+      bottom: auto;
+      top: 5%;
     }
   }
 }

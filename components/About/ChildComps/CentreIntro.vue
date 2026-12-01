@@ -1151,7 +1151,9 @@ const goInstagram = (type: string) => {
 @media screen and (max-width: 768px) {
   .mianText {
     .mianImg {
-      display: none;
+      z-index: -1;
+      opacity: 0.3;
+      // display: none;
     }
   }
   .centreIntro {

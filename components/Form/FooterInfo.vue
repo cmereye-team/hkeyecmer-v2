@@ -352,8 +352,6 @@ const disabledDate = (time: Date) => {
       display: flex;
       flex-direction: column;
       align-items: center;
-
-      // font-family: 'Noto Sans HK';
       font-size: 28px;
       font-weight: normal;
       font-stretch: normal;
@@ -383,8 +381,9 @@ const disabledDate = (time: Date) => {
       :deep(.el-form) {
         & > .el-form-item:nth-child(5) {
           width: 100%;
-          // height: 186px;
-          background: #ffffff;
+          background: #ffffffd9;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+            0 2px 4px -2px rgb(0 0 0 / 0.1);
           border-radius: 5px;
           padding: 26px 32px 27px 18px;
           display: flex;
@@ -399,9 +398,13 @@ const disabledDate = (time: Date) => {
       }
       :deep(.el-date-editor.el-input, .el-date-editor.el-input__wrapper) {
         width: 100%;
+        background-color: inherit;
       }
       :deep(.el-input--large .el-input__wrapper) {
         width: 100%;
+        background: #ffffffd9;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
       }
       :deep(.el-form-item) {
         width: 340px;
@@ -421,7 +424,7 @@ const disabledDate = (time: Date) => {
         font-stretch: normal;
         line-height: 40px;
         letter-spacing: 0px;
-        color: #828383;
+        color: #333;
       }
       :deep(.el-date-picker__next-btn button) {
         display: none;
@@ -435,16 +438,19 @@ const disabledDate = (time: Date) => {
         font-stretch: normal;
         line-height: 40px;
         letter-spacing: 0px;
-        color: #828383;
+        color: #333;
       }
 
       :deep(.el-textarea__inner) {
         font-family: none;
         font-size: 22px;
         letter-spacing: 0px;
-        color: #828383;
+        color: #333;
         padding: 18px;
         field-sizing: content;
+        background-color: #ffffffd9;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
       }
 
       :deep(.el-select) {
@@ -468,8 +474,6 @@ const disabledDate = (time: Date) => {
       }
 
       .rest {
-        // flex: 1;
-
         margin-bottom: 0;
         display: flex;
         align-items: flex-end;
@@ -481,9 +485,8 @@ const disabledDate = (time: Date) => {
           font-stretch: normal;
           line-height: 40px;
           letter-spacing: 1px;
-          color: #828383;
+          color: #333;
           padding-left: 15px;
-
           display: flex;
           height: 37px;
           align-content: flex-end;
@@ -519,7 +522,7 @@ const disabledDate = (time: Date) => {
         font-stretch: normal;
         line-height: 40px;
         letter-spacing: 1px;
-        color: #828383;
+        color: #333;
         padding-left: 15px;
       }
     }
@@ -528,7 +531,6 @@ const disabledDate = (time: Date) => {
       cursor: pointer;
       margin: auto;
       margin-top: 34px;
-
       font-family: none;
       font-size: 30px;
       font-weight: normal;
@@ -537,8 +539,8 @@ const disabledDate = (time: Date) => {
       text-align: center;
       letter-spacing: 3px;
       color: #73b6af;
-
       background-color: #ffffff;
+      background-attachment: fixed;
       width: 201px;
       height: 68px;
       border-radius: 34px;
@@ -553,6 +555,11 @@ const disabledDate = (time: Date) => {
     letter-spacing: 2px;
     // color: #fff;
   }
+}
+:deep(.el-input__inner::placeholder),
+:deep(.el-textarea__inner::placeholder),
+:deep(.el-input .el-input__icon) {
+  color: #333;
 }
 @media screen and (min-width: 1280px) {
   .form .formbgimg {
@@ -582,7 +589,8 @@ const disabledDate = (time: Date) => {
 @media screen and (max-width: 768px) {
   .form {
     .formbgimg {
-      display: none;
+      width: 100%;
+      left: 3%;
     }
     .formTopTitle {
       color: #fff;
@@ -616,20 +624,20 @@ const disabledDate = (time: Date) => {
       }
     }
     .info_text {
-      font-size: 14px;
+      font-size: 16px;
       text-align: center;
       margin-top: 10px;
       letter-spacing: 2px;
       box-sizing: border-box;
-      padding: 0 40px;
-      color: #828383;
+      padding: 0 16px;
+      color: #333;
     }
     & > div {
       width: 100%;
       padding-top: 70px;
       & > div:nth-child(1) {
-        padding: 0 40px;
-        font-size: 14px;
+        padding: 0 16px;
+        font-size: 16px;
         text-align: center;
         margin-bottom: 60px;
         line-height: 32px;
@@ -645,45 +653,49 @@ const disabledDate = (time: Date) => {
         }
         :deep(.el-form) {
           & > .el-form-item:nth-child(5) {
-            width: calc(100% - 80px);
+            width: calc(100% - 32px);
             border-radius: 10px;
             padding: 20px 18px 0;
           }
           & > .el-form-item:nth-child(6) {
-            width: calc(100% - 80px);
+            width: calc(100% - 32px);
           }
         }
         :deep(.el-form-item) {
-          width: calc(100% - 80px);
+          width: calc(100% - 32px);
         }
         :deep(.el-input__wrapper) {
           border-radius: 10px !important;
+          background: #ffffffd9;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+            0 2px 4px -2px rgb(0 0 0 / 0.1);
         }
         :deep(.el-date-editor.el-input, .el-date-editor.el-input__wrapper) {
           height: auto;
         }
         :deep(.el-form-item__label) {
-          font-size: 14px;
+          font-size: 16px;
           line-height: 25px;
         }
         :deep(.el-input__inner) {
-          font-size: 14px;
+          font-size: 16px;
           padding: 5px 14px;
           height: auto;
           line-height: 200%;
         }
         :deep(.el-textarea__inner) {
           border-radius: 10px !important;
-          font-size: 14px;
+          font-size: 16px;
         }
         .rest {
           float: left;
           width: 100%;
           :deep(.el-form-item__label) {
-            font-size: 14px;
+            font-size: 16px;
           }
           & > :deep(.el-form-item__content) > input {
             width: 100%;
+            background-color: inherit;
           }
         }
         :deep(.el-checkbox) {
@@ -698,7 +710,7 @@ const disabledDate = (time: Date) => {
           }
         }
         :deep(.el-checkbox__label) {
-          font-size: 14px;
+          font-size: 16px;
           letter-spacing: 0.2px;
           padding-left: 5px;
         }
