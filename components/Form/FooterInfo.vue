@@ -9,25 +9,27 @@ const locale = useState<string>('locale.setting')
 const getAttributionPayload = (): string => {
   // 1. 严格环境守卫：如果是 SSR/Prerender，或服务端未挂载 window，立即返回空字符串
   if (process.server || typeof window === 'undefined') {
-    return '';
+    return ''
   }
 
   // 2. 确保只在客户端真正运行时才读取 BOM API
-  const currentUrl = window.location.href;
-  const currentPath = window.location.pathname;
+  const currentUrl = window.location.href
+  const currentPath = window.location.pathname
 
-  let firstLanding = currentUrl;
-  let pageTrail: string[] = [currentPath];
-  let finalGclid = '';
+  let firstLanding = currentUrl
+  let pageTrail: string[] = [currentPath]
+  let finalGclid = ''
 
   try {
-    firstLanding = localStorage.getItem('_first_landing_url') || currentUrl;
-    pageTrail = JSON.parse(localStorage.getItem('_page_trail') || '[]');
-    finalGclid = localStorage.getItem('_cmer_gclid') || '';
+    firstLanding = localStorage.getItem('_first_landing_url') || currentUrl
+    pageTrail = JSON.parse(localStorage.getItem('_page_trail') || '[]')
+    finalGclid = localStorage.getItem('_cmer_gclid') || ''
   } catch (e) {}
 
-  return `【當前頁面】${currentUrl} | 【初始來源】${firstLanding} | 【gclid】${finalGclid || '無'} | 【軌跡】${pageTrail.join(' ➡ ')}`;
-};
+  return `【當前頁面】${currentUrl} | 【初始來源】${firstLanding} | 【gclid】${
+    finalGclid || '無'
+  } | 【軌跡】${pageTrail.join(' ➡ ')}`
+}
 
 const cities = computed(() => [
   t('components.footerInfo.Instagram'),
@@ -138,7 +140,9 @@ const commitToCms = async () => {
   _formData.append('email', ruleForm.email)
   _formData.append('content', ruleForm.desc)
   // _formData.append('ly', location.href)
-  const attributionSource = getAttributionPayload() || (typeof window !== 'undefined' ? window.location.href : '');
+  const attributionSource =
+    getAttributionPayload() ||
+    (typeof window !== 'undefined' ? window.location.href : '')
   _formData.append('ly', attributionSource)
   _formData.append(
     'dz',
@@ -203,7 +207,8 @@ defineProps({
   formbgimg: {
     type: String,
     default:
-      'https://statichk.cmermedical.com/opd/2025/index/09/01j8y4yx2h7p5d1kq4sm3r9n8g.webp',
+      // 'https://statichk.cmermedical.com/opd/2025/index/09/01j8y4yx2h7p5d1kq4sm3r9n8g.webp',
+      'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-appointment-form.webp',
   },
   infoTextColor: {
     type: String,
@@ -333,7 +338,8 @@ const disabledDate = (time: Date) => {
     z-index: 0;
     bottom: 0;
     left: 7%;
-    max-width: 40%;
+    width: 20%;
+    max-width: 672px;
   }
   & > div {
     background: rgba(0, 0, 0, 0);
@@ -346,8 +352,6 @@ const disabledDate = (time: Date) => {
       display: flex;
       flex-direction: column;
       align-items: center;
-
-      // font-family: 'Noto Sans HK';
       font-size: 28px;
       font-weight: normal;
       font-stretch: normal;
@@ -377,8 +381,9 @@ const disabledDate = (time: Date) => {
       :deep(.el-form) {
         & > .el-form-item:nth-child(5) {
           width: 100%;
-          // height: 186px;
-          background: #ffffff;
+          background: #ffffffd9;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+            0 2px 4px -2px rgb(0 0 0 / 0.1);
           border-radius: 5px;
           padding: 26px 32px 27px 18px;
           display: flex;
@@ -393,9 +398,13 @@ const disabledDate = (time: Date) => {
       }
       :deep(.el-date-editor.el-input, .el-date-editor.el-input__wrapper) {
         width: 100%;
+        background-color: inherit;
       }
       :deep(.el-input--large .el-input__wrapper) {
         width: 100%;
+        background: #ffffffd9;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
       }
       :deep(.el-form-item) {
         width: 340px;
@@ -415,7 +424,7 @@ const disabledDate = (time: Date) => {
         font-stretch: normal;
         line-height: 40px;
         letter-spacing: 0px;
-        color: #828383;
+        color: #333;
       }
       :deep(.el-date-picker__next-btn button) {
         display: none;
@@ -429,16 +438,19 @@ const disabledDate = (time: Date) => {
         font-stretch: normal;
         line-height: 40px;
         letter-spacing: 0px;
-        color: #828383;
+        color: #333;
       }
 
       :deep(.el-textarea__inner) {
         font-family: none;
         font-size: 22px;
         letter-spacing: 0px;
-        color: #828383;
+        color: #333;
         padding: 18px;
         field-sizing: content;
+        background-color: #ffffffd9;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
       }
 
       :deep(.el-select) {
@@ -462,8 +474,6 @@ const disabledDate = (time: Date) => {
       }
 
       .rest {
-        // flex: 1;
-
         margin-bottom: 0;
         display: flex;
         align-items: flex-end;
@@ -475,9 +485,8 @@ const disabledDate = (time: Date) => {
           font-stretch: normal;
           line-height: 40px;
           letter-spacing: 1px;
-          color: #828383;
+          color: #333;
           padding-left: 15px;
-
           display: flex;
           height: 37px;
           align-content: flex-end;
@@ -513,7 +522,7 @@ const disabledDate = (time: Date) => {
         font-stretch: normal;
         line-height: 40px;
         letter-spacing: 1px;
-        color: #828383;
+        color: #333;
         padding-left: 15px;
       }
     }
@@ -522,7 +531,6 @@ const disabledDate = (time: Date) => {
       cursor: pointer;
       margin: auto;
       margin-top: 34px;
-
       font-family: none;
       font-size: 30px;
       font-weight: normal;
@@ -531,8 +539,8 @@ const disabledDate = (time: Date) => {
       text-align: center;
       letter-spacing: 3px;
       color: #73b6af;
-
       background-color: #ffffff;
+      background-attachment: fixed;
       width: 201px;
       height: 68px;
       border-radius: 34px;
@@ -548,18 +556,22 @@ const disabledDate = (time: Date) => {
     // color: #fff;
   }
 }
-
+:deep(.el-input__inner::placeholder),
+:deep(.el-textarea__inner::placeholder),
+:deep(.el-input .el-input__icon) {
+  color: #333;
+}
+@media screen and (min-width: 1280px) {
+  .form .formbgimg {
+    width: 25%;
+    left: 0;
+  }
+}
 @media screen and (min-width: 1920px) {
   .form {
     .formbgimg {
+      width: 35%;
       left: calc((100% - 1920px) / 2 + (1920px / 100));
-    }
-  }
-}
-@media screen and (min-width: 1921px) {
-  .form {
-    .formbgimg {
-      max-width: 30vw;
     }
   }
 }
@@ -577,7 +589,8 @@ const disabledDate = (time: Date) => {
 @media screen and (max-width: 768px) {
   .form {
     .formbgimg {
-      display: none;
+      width: 100%;
+      left: 3%;
     }
     .formTopTitle {
       color: #fff;
@@ -611,20 +624,20 @@ const disabledDate = (time: Date) => {
       }
     }
     .info_text {
-      font-size: 14px;
+      font-size: 16px;
       text-align: center;
       margin-top: 10px;
       letter-spacing: 2px;
       box-sizing: border-box;
-      padding: 0 40px;
-      color: #828383;
+      padding: 0 16px;
+      color: #333;
     }
     & > div {
       width: 100%;
       padding-top: 70px;
       & > div:nth-child(1) {
-        padding: 0 40px;
-        font-size: 14px;
+        padding: 0 16px;
+        font-size: 16px;
         text-align: center;
         margin-bottom: 60px;
         line-height: 32px;
@@ -640,45 +653,49 @@ const disabledDate = (time: Date) => {
         }
         :deep(.el-form) {
           & > .el-form-item:nth-child(5) {
-            width: calc(100% - 80px);
+            width: calc(100% - 32px);
             border-radius: 10px;
             padding: 20px 18px 0;
           }
           & > .el-form-item:nth-child(6) {
-            width: calc(100% - 80px);
+            width: calc(100% - 32px);
           }
         }
         :deep(.el-form-item) {
-          width: calc(100% - 80px);
+          width: calc(100% - 32px);
         }
         :deep(.el-input__wrapper) {
           border-radius: 10px !important;
+          background: #ffffffd9;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+            0 2px 4px -2px rgb(0 0 0 / 0.1);
         }
         :deep(.el-date-editor.el-input, .el-date-editor.el-input__wrapper) {
           height: auto;
         }
         :deep(.el-form-item__label) {
-          font-size: 14px;
+          font-size: 16px;
           line-height: 25px;
         }
         :deep(.el-input__inner) {
-          font-size: 14px;
+          font-size: 16px;
           padding: 5px 14px;
           height: auto;
           line-height: 200%;
         }
         :deep(.el-textarea__inner) {
           border-radius: 10px !important;
-          font-size: 14px;
+          font-size: 16px;
         }
         .rest {
           float: left;
           width: 100%;
           :deep(.el-form-item__label) {
-            font-size: 14px;
+            font-size: 16px;
           }
           & > :deep(.el-form-item__content) > input {
             width: 100%;
+            background-color: inherit;
           }
         }
         :deep(.el-checkbox) {
@@ -693,7 +710,7 @@ const disabledDate = (time: Date) => {
           }
         }
         :deep(.el-checkbox__label) {
-          font-size: 14px;
+          font-size: 16px;
           letter-spacing: 0.2px;
           padding-left: 5px;
         }

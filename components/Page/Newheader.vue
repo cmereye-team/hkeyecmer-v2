@@ -37,7 +37,7 @@ const menus = computed(() => {
     {
       type: 'link',
       text: '眼睛健康大使',
-      link: { path: '/2025/eye-health-ambassador/carolcheng' },
+      link: { path: '/2026/eye-health-ambassador/carolcheng/alexfong' },
       styleClass: 'nav-carolcheng',
       childMenuList: [],
     },
@@ -367,7 +367,7 @@ const imgLists = [
 const newMenus = computed(() => {
   const menusCopy: LinkItem[] = JSON.parse(JSON.stringify(menus.value))
   // menusCopy.forEach((item: LinkItem) => {
-  //   if (item.link?.path === '/2025/eye-health-ambassador/carolcheng') {
+  //   if (item.link?.path === '/2026/eye-health-ambassador/carolcheng/alexfong') {
   //     item.styleClass = 'nav-carolcheng'
   //   } else if (item.link?.path === '/medical-service/cataract') {
   //     item.styleClass = 'nav-cataract'

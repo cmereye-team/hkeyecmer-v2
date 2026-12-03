@@ -2,13 +2,11 @@
 import { Autoplay, Pagination, Navigation } from 'swiper'
 import { ref, onMounted, onUnmounted } from 'vue'
 import { getPdf } from '@/assets/js/common'
-
 definePageMeta({
   layout: 'page',
 })
 const { t } = useLang()
 const locale = useState<string>('locale.setting')
-
 useHead(() => ({
   title: t('tdk.cataract.title'),
   meta() {
@@ -16,8 +14,7 @@ useHead(() => ({
       {
         hid: 'keywords',
         name: 'keywords',
-        content:
-          t('tdk.cataract.key'),
+        content: t('tdk.cataract.key'),
       },
       {
         hid: 'description',
@@ -33,22 +30,41 @@ const backgd = [
   '-webkit-linear-gradient(to right, #83cdd3, #64bcd1);',
   'linear-gradient(to right, #83cdd3, #64bcd1);',
 ]
-
 const eyeCenterImgList = [
   {
-    img: 'https://www.youtube.com/embed/Yzj9HtlRLwM',
+    img: 'https://www.youtube.com/embed/awIratLWirM?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/h6H16bsZRAE',
+    img: 'https://www.youtube.com/embed/X4y9Rc9D0Rs?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/fDo35wPIcBw',
+    img: 'https://www.youtube.com/embed/Yzj9HtlRLwM?enablejsapi=1',
   },
   {
-    img: 'https://www.youtube.com/embed/8ip-wGoPqmQ',
+    img: 'https://www.youtube.com/embed/0Hscxb-v_Ig?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/F5fdrLskDdc?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/Jt0fmKmfiIU?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/fDo35wPIcBw?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/8ip-wGoPqmQ?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/h6H16bsZRAE?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/zbYpdLZtL0c?enablejsapi=1',
+  },
+  {
+    img: 'https://www.youtube.com/embed/Ds5NBkrQLXo?enablejsapi=1',
   },
 ]
-
 // 白內障形成的成因
 const fatorArr = [
   {
@@ -437,7 +453,15 @@ const goWhatsApp = () => {
 const callTel = () => {
   location.href = 'tel: +852 3956 2025'
 }
-
+// 切换视频时暂停所有 YouTube iframe
+const pauseAllVideos = () => {
+  document.querySelectorAll('.video-swiper iframe').forEach((iframe) => {
+    ;(iframe as HTMLIFrameElement).contentWindow?.postMessage(
+      '{"event":"command","func":"pauseVideo","args":""}',
+      '*'
+    )
+  })
+}
 const bannerData = {
   pcSrc: 'https://statichk.cmermedical.com/imgs/2023/10/172f81e3e63cc3e4.png',
   mbSrc: 'https://statichk.cmermedical.com/imgs/2023/10/5934acd90d66772b.png',
@@ -447,7 +471,6 @@ const bannerData = {
   pageName: 'cataract',
 }
 </script>
-
 <template>
   <div>
     <PageServiceBanner :bannerData="bannerData" />
@@ -500,7 +523,6 @@ const bannerData = {
             </div>
           </div>
         </div> -->
-
         <!-- <div>
           <div>
             
@@ -511,7 +533,6 @@ const bannerData = {
                 )
               }}
             </div>
-
             <div>
               <service-button
                 :str="
@@ -522,9 +543,6 @@ const bannerData = {
                 :link="'https://api.whatsapp.com/send?phone=85293451508&text=%E4%BD%A0%E5%A5%BD,%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2'"
               />
             </div>
-
-
-
           </div>
           <div>
             <div>
@@ -560,7 +578,6 @@ const bannerData = {
             }}
           </p>
         </div>
-
         <!-- <div>
           <service-button-icon
             :str="
@@ -573,7 +590,6 @@ const bannerData = {
           />
         </div> -->
       </div>
-
       <!-- 白內障治療，手術 -->
       <div id="surgeryArr">
         <div>
@@ -668,10 +684,7 @@ const bannerData = {
             </div>
           </div>
         </div>
-        <div>
-       
-        </div>
-
+        <div></div>
         <div>
           <service-button
             :str="
@@ -684,7 +697,6 @@ const bannerData = {
           />
         </div>
       </div>
-
       <!-- 白內障形成的成因 -->
       <div id="fatorArr">
         <div>
@@ -750,7 +762,6 @@ const bannerData = {
             </div>
           </div>
         </div>
-
         <!-- 新增 -->
         <div class="s3">
           <div class="container">
@@ -876,63 +887,83 @@ const bannerData = {
             </ul>
           </div>
         </div>
-
-
-
-              <div>
-          <!-- pc端 -->
+        <div class="video-wrapper">
           <Swiper
-            class="carouselExampleFade d-lg-none"
-            :modules="[Autoplay]"
-            :pagination="{ clickable: true }"
-            :space-between="10"
-            :slides-per-view="3"
+            class="video-swiper overflow-hidden"
+            :modules="[Autoplay, Pagination, Navigation]"
             :loop="true"
-            :autoplay="{
-              delay: 5000,
-              pauseOnMouseEnter: true, // 鼠标悬停时暂停
-              disableOnInteraction: false,
-            }"
-          >
-            <SwiperSlide v-for="(slide, idx) in eyeCenterImgList" :key="idx">
-              <div class="eyeList">
-                <iframe
-                  :src="slide.img"
-                  frameborder="0"
-                  width="560"
-                  height="350"
-                  style="margin: 0 auto"
-                  allowfullscreen
-                >
-                </iframe>
-              </div>
-            </SwiperSlide>
-          </Swiper>
-
-          <!-- 移动端 -->
-          <Swiper
-            class="carouselExampleFade d-none d-lg-block"
-            :navigation="true"
-            :modules="[Autoplay, Navigation]"
-            :pagination="{ clickable: true }"
-            :space-between="0"
             :slides-per-view="1"
-            :loop="true"
+            :watch-overflow="true"
+            :centered-slides="true"
+            :space-between="10"
+            :autoplay="{
+              delay: 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }"
+            :navigation="{
+              nextEl: '.video-button-next',
+              prevEl: '.video-button-prev',
+            }"
+            :pagination="{
+              el: '.video-pagination',
+              clickable: true,
+            }"
+            :breakpoints="{
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+                centeredSlides: false,
+              },
+              1024: {
+                slidesPerView: 3,
+                spaceBetween: 40,
+                centeredSlides: false,
+              },
+            }"
+            @slide-change="pauseAllVideos"
           >
             <SwiperSlide v-for="(slide, idx) in eyeCenterImgList" :key="idx">
               <div class="eyeList">
                 <iframe
                   :src="slide.img"
                   frameborder="0"
-                  width="560"
-                  height="350"
-                  style="margin: 0 auto"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen
-                >
-                </iframe>
+                  title="Cataract patient testimonial video"
+                ></iframe>
               </div>
             </SwiperSlide>
           </Swiper>
+          <div class="video-button video-button-prev" title="上一個">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="6"
+              height="10"
+              viewBox="0 0 6 10"
+              fill="none"
+            >
+              <path
+                d="m5.691 8.8-.924.956L0 4.803 4.63 0l.92.956-3.705 3.847z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="video-button video-button-next" title="下一個">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="6"
+              height="10"
+              viewBox="0 0 6 10"
+              fill="none"
+            >
+              <path
+                d="M0 .956.924 0l4.767 4.953-4.63 4.803-.92-.956 3.705-3.847z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="video-pagination"></div>
         </div>
       </div>
       <!-- 白內障會引起哪些症狀？ -->
@@ -1129,7 +1160,6 @@ const bannerData = {
               </div>
             </div>
           </div>
-
           <!-- <div @click="callTel()">
             {{
               $t(
@@ -1149,9 +1179,7 @@ const bannerData = {
           </div>
         </div>
       </div>
-
       <!-- 選擇人工晶體須知 -->
-
       <div id="iclArr">
         <div>
           <div>
@@ -1335,10 +1363,7 @@ const bannerData = {
             :type="'1'"
           />
         </div>
-
-  
       </div>
-
       <!-- 白內障的術後注意事項 -->
       <div id="announcementsArr">
         <div>
@@ -1501,17 +1526,115 @@ const bannerData = {
     display: none;
   }
 }
+
+/* Video swiper - unified nav & pagination */
+.video-wrapper {
+  padding: 0 36px;
+  margin: 0 auto;
+  position: relative;
+  max-width: 1530px;
+}
+.video-wrapper .video-swiper {
+  width: 100%;
+}
+.video-wrapper .eyeList {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+.video-wrapper .eyeList iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.video-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1b80a0;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.2s, background-color 0.2s;
+  &:hover {
+    background-color: #0c6a87;
+  }
+}
+.video-button svg {
+  width: 6px;
+  height: auto;
+  color: #fff;
+}
+.video-button-prev {
+  left: 4px;
+}
+.video-button-next {
+  right: 4px;
+}
+.video-pagination {
+  position: absolute;
+  top: auto;
+  left: 0;
+  bottom: -32px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+.video-pagination :deep(.swiper-pagination-bullet) {
+  margin: 0 4px !important;
+  background: #c4c4c4;
+  opacity: 1;
+}
+.video-pagination :deep(.swiper-pagination-bullet-active) {
+  background-color: #1b80a0;
+}
+@media screen and (min-width: 1024px) {
+  .video-wrapper {
+    max-width: 1110px;
+    padding: 0 80px;
+  }
+  .video-button {
+    width: 48px;
+    height: 48px;
+  }
+  .video-button svg {
+    width: 14px;
+  }
+  .video-pagination {
+    bottom: -44px;
+  }
+}
+#fatorArr > .video-wrapper {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+@media screen and (max-width: 767px) {
+  .video-wrapper {
+    padding: 0 28px;
+  }
+}
 body {
   color: #555555;
 }
-
 .bt-box {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 100px;
 }
-
 // s3
 .s3 {
   position: relative;
@@ -1524,24 +1647,20 @@ body {
   text-align: center;
   display: inline-block;
 }
-
 .s3 ul {
   display: flex;
   align-items: center;
   justify-content: space-around;
 }
-
 .s3 ul:nth-child(3) {
   justify-content: space-between;
 }
-
 .s3 ul li {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-flow: column;
 }
-
 .dryeye_button {
   text-decoration: none;
   color: white;
@@ -1550,7 +1669,6 @@ body {
   padding: 16px 40px;
   border-radius: 50px;
   font-size: 36px;
-
   background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
   background-image: linear-gradient(
     -45deg,
@@ -1566,12 +1684,10 @@ body {
   -moz-animation: Gradient 10s ease infinite;
   animation: Gradient 10s ease infinite;
 }
-
 .dryeye_button:hover {
   background: linear-gradient(88.48deg, #b378ff 21.86%, #72bafd 82.92%);
   color: white;
 }
-
 .bnzv3_container h2 {
   color: #29c384;
   text-align: center;
@@ -1596,7 +1712,6 @@ body {
   border: solid 2px #52da9b;
   z-index: 0;
 }
-
 .bnzv3_container .imgbg {
   position: absolute;
   z-index: 0;
@@ -1611,7 +1726,6 @@ body {
   position: relative;
   z-index: 66;
 }
-
 .s4 {
   background: url(/template/default/picture/bnzv3_img/s4_bg.jpg) center / cover
     no-repeat;
@@ -1637,7 +1751,6 @@ body {
 .s4 h2 img {
   position: absolute;
 }
-
 .s4 h3 {
   background-color: #fff;
   border-radius: 20px;
@@ -1650,7 +1763,6 @@ body {
   align-items: center;
   justify-content: space-between;
 }
-
 .s4 ul li {
   background-color: #fff;
   color: #5f6462;
@@ -1670,7 +1782,6 @@ body {
   align-items: center;
   justify-content: center;
 }
-
 .s4 ul li img {
   border-radius: 0 0 20px 20px;
 }
@@ -1686,7 +1797,6 @@ body {
   align-items: center;
   justify-content: center;
 }
-
 .banner h1 {
   color: #1ea06b;
 }
@@ -1705,9 +1815,7 @@ body {
   color: #29c384;
   font-weight: 900;
 }
-
 /* btn */
-
 .animated-button {
   background: linear-gradient(-30deg, #0b1b3d 50%, #08142b 50%);
   padding: 20px 40px;
@@ -1725,7 +1833,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button::before {
   content: '';
   position: absolute;
@@ -1738,15 +1845,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button:hover::before {
   opacity: 0.2;
 }
-
 .animated-button span {
   position: absolute;
 }
-
 .animated-button span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -1763,7 +1867,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @-webkit-keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -1774,7 +1877,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -1785,7 +1887,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -1802,7 +1903,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @-webkit-keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -1813,7 +1913,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -1824,7 +1923,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -1841,7 +1939,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @-webkit-keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -1852,7 +1949,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -1863,7 +1959,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -1880,7 +1975,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @-webkit-keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -1891,7 +1985,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -1902,7 +1995,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button1 {
   background-image: linear-gradient(90deg, #edd22d 0%, #fe7d76 100%);
   padding: 10px 15px;
@@ -1922,7 +2014,6 @@ body {
   font-weight: 900;
   color: #fff;
 }
-
 .animated-button1::before {
   content: '';
   position: absolute;
@@ -1935,15 +2026,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button1:hover::before {
   opacity: 0.2;
 }
-
 .animated-button1 span {
   position: absolute;
 }
-
 .animated-button1 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -1960,7 +2048,6 @@ body {
   -webkit-animation: 1.5s animateTop linear infinite;
   animation: 1.5s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -1971,7 +2058,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button1 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -1988,7 +2074,6 @@ body {
   -webkit-animation: 1.5s animateRight linear -0.75s infinite;
   animation: 1.5s animateRight linear -0.75s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -1999,7 +2084,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button1 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2016,7 +2100,6 @@ body {
   -webkit-animation: 1.5s animateBottom linear infinite;
   animation: 1.5s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2027,7 +2110,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button1 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2044,7 +2126,6 @@ body {
   -webkit-animation: 1.5s animateLeft linear -0.75s infinite;
   animation: 1.5s animateLeft linear -0.75s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2055,7 +2136,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button2 {
   background: linear-gradient(-30deg, #3d240b 50%, #2b1a08 50%);
   padding: 20px 40px;
@@ -2073,7 +2153,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button2::before {
   content: '';
   position: absolute;
@@ -2086,15 +2165,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button2:hover::before {
   opacity: 0.2;
 }
-
 .animated-button2 span {
   position: absolute;
 }
-
 .animated-button2 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -2111,7 +2187,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -2122,7 +2197,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button2 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -2139,7 +2213,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -2150,7 +2223,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button2 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2167,7 +2239,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2178,7 +2249,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button2 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2195,7 +2265,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2206,7 +2275,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button3 {
   background: linear-gradient(-30deg, #3d3d0b 50%, #2b2b08 50%);
   padding: 20px 40px;
@@ -2224,7 +2292,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button3::before {
   content: '';
   position: absolute;
@@ -2237,15 +2304,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button3:hover::before {
   opacity: 0.2;
 }
-
 .animated-button3 span {
   position: absolute;
 }
-
 .animated-button3 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -2262,7 +2326,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -2273,7 +2336,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button3 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -2290,7 +2352,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -2301,7 +2362,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button3 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2318,7 +2378,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2329,7 +2388,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button3 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2346,7 +2404,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2357,7 +2414,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button4 {
   background: linear-gradient(-30deg, #243d0b 50%, #1a2b08 50%);
   padding: 20px 40px;
@@ -2375,7 +2431,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button4::before {
   content: '';
   position: absolute;
@@ -2388,15 +2443,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button4:hover::before {
   opacity: 0.2;
 }
-
 .animated-button4 span {
   position: absolute;
 }
-
 .animated-button4 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -2413,7 +2465,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -2424,7 +2475,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button4 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -2441,7 +2491,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -2452,7 +2501,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button4 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2469,7 +2517,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2480,7 +2527,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button4 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2497,7 +2543,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2508,7 +2553,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button5 {
   background: linear-gradient(-30deg, #0b3d0b 50%, #082b08 50%);
   padding: 20px 40px;
@@ -2526,7 +2570,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button5::before {
   content: '';
   position: absolute;
@@ -2539,15 +2582,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button5:hover::before {
   opacity: 0.2;
 }
-
 .animated-button5 span {
   position: absolute;
 }
-
 .animated-button5 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -2564,7 +2604,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -2575,7 +2614,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button5 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -2592,7 +2630,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -2603,7 +2640,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button5 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2620,7 +2656,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2631,7 +2666,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button5 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2648,7 +2682,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2659,7 +2692,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button6 {
   background: linear-gradient(-30deg, #0b3d24 50%, #082b1a 50%);
   padding: 20px 40px;
@@ -2677,7 +2709,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button6::before {
   content: '';
   position: absolute;
@@ -2690,15 +2721,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button6:hover::before {
   opacity: 0.2;
 }
-
 .animated-button6 span {
   position: absolute;
 }
-
 .animated-button6 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -2715,7 +2743,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -2726,7 +2753,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button6 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -2743,7 +2769,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -2754,7 +2779,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button6 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2771,7 +2795,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2782,7 +2805,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button6 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2799,7 +2821,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2810,7 +2831,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button7 {
   background: linear-gradient(-30deg, #0b3d3d 50%, #082b2b 50%);
   padding: 20px 40px;
@@ -2828,7 +2848,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button7::before {
   content: '';
   position: absolute;
@@ -2841,15 +2860,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button7:hover::before {
   opacity: 0.2;
 }
-
 .animated-button7 span {
   position: absolute;
 }
-
 .animated-button7 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -2866,7 +2882,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -2877,7 +2892,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button7 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -2894,7 +2908,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -2905,7 +2918,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button7 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -2922,7 +2934,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -2933,7 +2944,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button7 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -2950,7 +2960,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -2961,7 +2970,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button8 {
   background: linear-gradient(-30deg, #0b243d 50%, #081a2b 50%);
   padding: 20px 40px;
@@ -2979,7 +2987,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button8::before {
   content: '';
   position: absolute;
@@ -2992,15 +2999,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button8:hover::before {
   opacity: 0.2;
 }
-
 .animated-button8 span {
   position: absolute;
 }
-
 .animated-button8 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -3017,7 +3021,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -3028,7 +3031,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button8 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -3045,7 +3047,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -3056,7 +3057,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button8 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -3073,7 +3073,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -3084,7 +3083,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button8 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -3101,7 +3099,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -3112,7 +3109,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button9 {
   background: linear-gradient(-30deg, #0b0b3d 50%, #08082b 50%);
   padding: 20px 40px;
@@ -3130,7 +3126,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button9::before {
   content: '';
   position: absolute;
@@ -3143,15 +3138,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button9:hover::before {
   opacity: 0.2;
 }
-
 .animated-button9 span {
   position: absolute;
 }
-
 .animated-button9 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -3168,7 +3160,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -3179,7 +3170,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button9 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -3196,7 +3186,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -3207,7 +3196,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button9 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -3224,7 +3212,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -3235,7 +3222,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button9 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -3252,7 +3238,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -3263,7 +3248,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button10 {
   background: linear-gradient(-30deg, #240b3d 50%, #1a082b 50%);
   padding: 20px 40px;
@@ -3281,7 +3265,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button10::before {
   content: '';
   position: absolute;
@@ -3294,15 +3277,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button10:hover::before {
   opacity: 0.2;
 }
-
 .animated-button10 span {
   position: absolute;
 }
-
 .animated-button10 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -3319,7 +3299,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -3330,7 +3309,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button10 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -3347,7 +3325,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -3358,7 +3335,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button10 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -3375,7 +3351,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -3386,7 +3361,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button10 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -3403,7 +3377,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -3414,7 +3387,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button11 {
   background: linear-gradient(-30deg, #3d0b3d 50%, #2b082b 50%);
   padding: 20px 40px;
@@ -3432,7 +3404,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button11::before {
   content: '';
   position: absolute;
@@ -3445,15 +3416,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button11:hover::before {
   opacity: 0.2;
 }
-
 .animated-button11 span {
   position: absolute;
 }
-
 .animated-button11 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -3470,7 +3438,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -3481,7 +3448,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button11 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -3498,7 +3464,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -3509,7 +3474,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button11 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -3526,7 +3490,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -3537,7 +3500,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button11 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -3554,7 +3516,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -3565,7 +3526,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .animated-button12 {
   background: linear-gradient(-30deg, #3d0b24 50%, #2b081a 50%);
   padding: 20px 40px;
@@ -3583,7 +3543,6 @@ body {
   -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
-
 .animated-button12::before {
   content: '';
   position: absolute;
@@ -3596,15 +3555,12 @@ body {
   -webkit-transition: 0.2s opacity ease-in-out;
   transition: 0.2s opacity ease-in-out;
 }
-
 .animated-button12:hover::before {
   opacity: 0.2;
 }
-
 .animated-button12 span {
   position: absolute;
 }
-
 .animated-button12 span:nth-child(1) {
   top: 0px;
   left: 0px;
@@ -3621,7 +3577,6 @@ body {
   -webkit-animation: 2s animateTop linear infinite;
   animation: 2s animateTop linear infinite;
 }
-
 @keyframes animateTop {
   0% {
     -webkit-transform: translateX(100%);
@@ -3632,7 +3587,6 @@ body {
     transform: translateX(-100%);
   }
 }
-
 .animated-button12 span:nth-child(2) {
   top: 0px;
   right: 0px;
@@ -3649,7 +3603,6 @@ body {
   -webkit-animation: 2s animateRight linear -1s infinite;
   animation: 2s animateRight linear -1s infinite;
 }
-
 @keyframes animateRight {
   0% {
     -webkit-transform: translateY(100%);
@@ -3660,7 +3613,6 @@ body {
     transform: translateY(-100%);
   }
 }
-
 .animated-button12 span:nth-child(3) {
   bottom: 0px;
   left: 0px;
@@ -3677,7 +3629,6 @@ body {
   -webkit-animation: 2s animateBottom linear infinite;
   animation: 2s animateBottom linear infinite;
 }
-
 @keyframes animateBottom {
   0% {
     -webkit-transform: translateX(-100%);
@@ -3688,7 +3639,6 @@ body {
     transform: translateX(100%);
   }
 }
-
 .animated-button12 span:nth-child(4) {
   top: 0px;
   left: 0px;
@@ -3705,7 +3655,6 @@ body {
   -webkit-animation: 2s animateLeft linear -1s infinite;
   animation: 2s animateLeft linear -1s infinite;
 }
-
 @keyframes animateLeft {
   0% {
     -webkit-transform: translateY(-100%);
@@ -3716,7 +3665,6 @@ body {
     transform: translateY(100%);
   }
 }
-
 .s1 {
   position: relative;
   width: 100%;
@@ -3731,14 +3679,12 @@ body {
   color: #29c384;
   font-weight: 900;
 }
-
 .bt-box {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 100px;
 }
-
 @media screen and (max-width: 767px) {
   .s1 {
     margin-top: 0vw;
@@ -3746,14 +3692,12 @@ body {
   .animated-button1 {
     font-size: 20px;
   }
-
   .bt-box {
     margin-top: 20px;
   }
   .s1 .btn_box .bt-box {
     justify-content: flex-start;
   }
-
   .s1 .btn_box .bt-box .animated-button1 {
     font-size: 20px;
     margin: auto;
@@ -3810,13 +3754,11 @@ body {
     margin-top: 10vw;
     margin-bottom: 5vw;
   }
-
   .s1 .imgbg1 {
     width: 60vw;
     top: 65vw;
   }
 }
-
 @media screen and (min-width: 768px) {
   .s3 {
     display: none;
@@ -3836,7 +3778,6 @@ body {
     -webkit-transition: 0.2s opacity ease-in-out;
     transition: 0.2s opacity ease-in-out;
   }
-
   .s1 {
     margin-top: 100px;
   }
@@ -3844,14 +3785,12 @@ body {
     top: -20px;
     width: 650px;
   }
-
   .animated-button1 {
     font-size: 25px;
     padding: 20px 25px;
     -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   }
-
   .s1 .btn_box {
     width: 587px;
     height: 250px;
@@ -3883,7 +3822,6 @@ body {
   }
   .s1 h1 {
     color: #64b787;
-
     text-align: center;
     text-shadow: rgb(255, 255, 255) 3px 0px 0px,
       rgb(255, 255, 255) 2.83333px 0.983333px 0px,
@@ -3926,7 +3864,6 @@ body {
     }
   }
 }
-
 .cataract {
   position: relative;
   max-width: 1200px;
@@ -3993,7 +3930,6 @@ body {
       }
       & > div:nth-child(2) {
         position: relative;
-
         & > div > {
           img {
             position: relative;
@@ -4160,16 +4096,12 @@ body {
         }
       }
     }
-        & > div:nth-child(4) {
-         display: flex
-;
-    justify-content: center;
-    margin-top: 100px;
-        iframe {
-     height: 202.5px;
-    width: 360px;
-        }
-      }
+    & > div:nth-child(4),
+    & > .video-wrapper {
+      display: block;
+      margin-top: 60px;
+      margin-bottom: 80px;
+    }
   }
   & > #symptomArr {
     margin-top: 200px;
@@ -4793,10 +4725,6 @@ body {
           display: flex;
           & > div {
             flex-direction: column;
-
-            & > div:nth-child(2) {
-              // font-size: 18px;
-            }
           }
         }
         & > img {
@@ -4814,7 +4742,6 @@ body {
         color: #515151;
       }
     }
-
     & > div:nth-child(3) {
       //   width: 556px;
       //   height: 86px;
@@ -4854,7 +4781,6 @@ body {
       //     z-index: -1;
       //   }
     }
-
   }
   & > #announcementsArr {
     & > div:nth-child(1) {
@@ -4944,7 +4870,6 @@ body {
       }
     }
   }
-
   & > #faq {
     & > div:nth-child(1) {
       position: relative;
@@ -4982,21 +4907,19 @@ body {
   & > div:first-child {
     margin: 0;
   }
-
   & > div:nth-child(2) {
     margin: 0;
   }
 }
-
 @media screen and (max-width: 768px) {
   .serviceBanner {
     max-height: 6.5vw;
   }
   :deep(.serviceBanner-text) {
-    top:15.08vw;
+    top: 15.08vw;
   }
-  :deep(.serviceBanner .serviceBanner-text span){
-    font-size: clamp(31px,8.5vw,62px);
+  :deep(.serviceBanner .serviceBanner-text span) {
+    font-size: clamp(31px, 8.5vw, 62px);
   }
   .cataract {
     & > div:nth-child(2) {
@@ -5220,7 +5143,6 @@ body {
   margin-bottom: 150px;
   color: #fff;
   font-size: 30px;
-
   & > div:nth-child(2) {
     margin-top: 88px;
     & > div {
@@ -5230,18 +5152,15 @@ body {
       position: relative;
       display: flex;
       align-items: center;
-
       & > a:nth-child(1) {
         margin-left: 37.28433%;
         margin-right: 3.90625%;
         cursor: pointer;
-
         & > img {
           width: 120px;
           height: 135px;
         }
       }
-
       & > a:nth-child(2) {
         display: flex;
         flex-direction: column;
@@ -5251,7 +5170,6 @@ body {
       }
     }
   }
-
   & > div:nth-child(1) {
     & > div {
       width: 58.2%;
@@ -5260,18 +5178,15 @@ body {
       position: relative;
       display: flex;
       align-items: center;
-
       & > a:nth-child(1) {
         margin-left: 30vw;
         margin-right: 3vw;
         cursor: pointer;
-
         & > img {
           width: 120px;
           height: 135px;
         }
       }
-
       & > a:nth-child(2) {
         display: flex;
         flex-direction: column;
@@ -5287,7 +5202,6 @@ body {
 :deep(.service-button-in-text) {
   background: linear-gradient(45deg, #6edb83 0%, #27940e 100%);
 }
-
 @media screen and (max-width: 768px) {
   .banner-bg-wrap {
     background-image: url('https://statichk.cmermedical.com/imgs/2023/10/5934acd90d66772b.png');
@@ -5297,7 +5211,6 @@ body {
     position: absolute;
     top: 0;
   }
-
   .cataract {
     transform: scale(1);
     margin: 10px auto 0;
@@ -5369,7 +5282,6 @@ body {
       line-height: 160%;
       // margin-top: 20px;
       margin-top: 80px;
-
       & > p {
         margin-bottom: 20px;
       }
@@ -5382,7 +5294,6 @@ body {
       margin-top: 30px;
     }
     //}
-
     & > #fatorArr {
       // width: calc(100% - 60px);
       // width: 100%;
@@ -5463,16 +5374,12 @@ body {
           }
         }
       }
-          & > div:nth-child(4) {
-      margin-top: 100px;
-      display: flex;
-      justify-content: center;
-
-      iframe {
-        width: 360px;
-        height: calc(315 / 560 * 360px);
+      & > div:nth-child(4),
+      & > .video-wrapper {
+        margin-top: 40px;
+        margin-bottom: 50px;
+        display: block;
       }
-    }
     }
     & > #symptomArr {
       // width: calc(100% - 60px);
@@ -5825,7 +5732,6 @@ body {
                 padding: 15px 5px 15px 0;
                 & > div {
                   align-items: flex-start;
-
                   & > img {
                     margin-top: 3px;
                   }
@@ -5841,7 +5747,6 @@ body {
                 padding: 15px 5px 15px 0;
                 & > div {
                   align-items: flex-start;
-
                   & > img {
                     margin-top: 3px;
                   }
@@ -6035,12 +5940,6 @@ body {
           }
         }
       }
-      & > div:nth-child(3) {
-        // height: auto;
-        // line-height: 1.2;
-        // text-align: center;
-        // padding: 10px 30px;
-      }
     }
     & > div:nth-child(3) {
       & > div:nth-child(2) {
@@ -6124,17 +6023,14 @@ body {
   .dow {
     margin-top: 70px;
     font-size: 14px;
-
     & > div:nth-child(1) {
       & > div {
         width: calc(100% - 30px);
         height: 90px;
-
         & > a:nth-child(1) {
           cursor: pointer;
           margin-left: 20%;
           margin-right: 8%;
-
           & > img {
             width: 46px;
             max-width: auto;
@@ -6143,18 +6039,15 @@ body {
         }
       }
     }
-
     & > div:nth-child(2) {
       & > div {
         height: 90px;
         width: 65%;
         margin-top: 40px;
-
         & > a:nth-child(1) {
           cursor: pointer;
           margin-left: 18%;
           margin-right: 8%;
-
           & > img {
             width: 46px;
             max-width: auto;
@@ -6164,9 +6057,7 @@ body {
       }
     }
   }
-
   // s3
-
   .s3 .imgbg1 {
     width: 80vw;
     bottom: 60vw;
@@ -6193,12 +6084,10 @@ body {
     margin-bottom: 10vw;
     font-size: 18px;
   }
-
   .s3 ul li img {
     width: 45vw;
     margin-right: 4vw;
   }
-
   /* s4 */
   .s4 {
     margin-top: 10vw;
@@ -6216,7 +6105,6 @@ body {
     padding: 5vw 3vw;
     margin: 10vw 0;
   }
-
   .s4 ul {
     flex-wrap: wrap;
     // width: 95vw;
@@ -6224,7 +6112,6 @@ body {
     justify-content: space-around;
     margin-top: 10vw;
   }
-
   .s4 ul li {
     width: 80vw;
     margin-bottom: 10vw;
@@ -6237,7 +6124,6 @@ body {
     font-size: 18px;
     margin-left: 5vw;
   }
-
   .s4 ul li img {
     width: 35vw;
     order: 1;
@@ -6248,7 +6134,6 @@ body {
     height: 10vw;
     top: -5vw;
   }
-
   .s4 .end_notice {
     background: unset;
     border: 1px solid #fff;
