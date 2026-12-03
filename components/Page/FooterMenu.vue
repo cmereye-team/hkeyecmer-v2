@@ -432,7 +432,7 @@ let drawer = ref(false)
     position: absolute;
     z-index: 0;
     bottom: 0;
-    right: -3vw;
+    right: 2vw;
     width: 55%;
     img {
       width: 100%;
@@ -461,7 +461,7 @@ let drawer = ref(false)
       z-index: 0;
       right: 5vw;
       bottom: 0;
-      width: 40%;
+      width: 50%;
     }
   }
 }
@@ -470,7 +470,7 @@ let drawer = ref(false)
     .footerImg {
       width: 30%;
       max-width: 340px;
-      right: calc((100% - 1080px) / 2);
+      right: calc(50% - 500px);
     }
   }
 }

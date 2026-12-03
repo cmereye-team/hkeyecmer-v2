@@ -406,9 +406,9 @@ const getWindowWidth = () => {
 <style lang="scss" scoped>
 @import url(~/assets/font/font.css);
 
-:depp(.footerMenu .footerImg) {
-  right: -20vw;
-}
+// :depp(.footerMenu .footerImg) {
+//   right: -20vw;
+// }
 .button-group {
   z-index: 10;
   background: #efe8d9;
@@ -1749,14 +1749,14 @@ const getWindowWidth = () => {
     }
   }
 }
-@media screen and (min-width: 1200px) {
-  :deep(.footerMenu .footerImg) {
-    right: -3vw;
-  }
-}
-@media screen and (min-width: 1441px) {
-  :deep(.footerMenu .footerImg) {
-    right: -18vw;
-  }
-}
+// @media screen and (min-width: 1200px) {
+//   :deep(.footerMenu .footerImg) {
+//     right: -3vw;
+//   }
+// }
+// @media screen and (min-width: 1441px) {
+//   :deep(.footerMenu .footerImg) {
+//     right: -18vw;
+//   }
+// }
 </style>

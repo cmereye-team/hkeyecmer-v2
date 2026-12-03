@@ -20,7 +20,7 @@ const sliderEl = ref<HTMLElement | null>(null)
 const ambassadors = [
   {
     name: '鄭裕玲小姐',
-    to: '/2025/eye-health-ambassador/carolcheng',
+    to: '/2026/eye-health-ambassador/carolcheng/alexfong',
     avatar2x: 'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-backtop-dodo@2x.webp',
     avatar3x: 'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-backtop-dodo@3x.webp',
     nameImg: 'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-backtop-dodo-name-v2.svg',
@@ -28,7 +28,7 @@ const ambassadors = [
   },
   {
     name: '方力申先生',
-    to: '/2025/eye-health-ambassador/alexfong',
+    to: '/2026/eye-health-ambassador/carolcheng/alexfong',
     avatar2x: 'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-backtop-alex@2x.webp',
     avatar3x: 'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-backtop-alex@3x.webp',
     nameImg: 'https://statichk.cmermedical.com/hkcmereye/ambassador/ambassador-backtop-alex-name.svg',
@@ -41,7 +41,7 @@ let sliderTimer: ReturnType<typeof setInterval> | null = null
 
 const isCarolPage = computed(() => {
   return (
-    route.path === '/2025/eye-health-ambassador/carolcheng' ||
+    route.path === '/2026/eye-health-ambassador/carolcheng/alexfong' ||
     route.name === 'carolcheng'
   )
 })

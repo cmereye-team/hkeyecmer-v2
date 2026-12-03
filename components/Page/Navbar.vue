@@ -27,7 +27,7 @@ const menus = computed((): IMenuItem[] => [
   {
     type: 'link',
     text: '眼睛健康大使',
-    route: { path: '/2025/eye-health-ambassador/carolcheng' },
+    route: { path: '/2026/eye-health-ambassador/carolcheng/alexfong' },
   },
   {
     type: 'link',
@@ -308,7 +308,7 @@ const locale = useState<string>('locale.setting')
 const newMenus = computed(() => {
   const menusCopy: any = JSON.parse(JSON.stringify(menus.value))
   menusCopy.forEach((item: any) => {
-    if (item.route?.path === '/2025/eye-health-ambassador/carolcheng') {
+    if (item.route?.path === '/2026/eye-health-ambassador/carolcheng/alexfong') {
       item.styleClass = 'text-[#ff4da6] font-bold'
     } else if (item.route?.name === 'medical-service-cataract') {
       item.styleClass = 'text-[#ff6b2c] font-bold'

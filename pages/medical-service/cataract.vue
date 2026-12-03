@@ -1562,13 +1562,13 @@ const bannerData = {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #29c384;
+  background-color: #1b80a0;
   border-radius: 50%;
   cursor: pointer;
   z-index: 10;
   transition: opacity 0.2s, background-color 0.2s;
   &:hover {
-    background-color: #22a86f;
+    background-color: #0c6a87;
   }
 }
 .video-button svg {
@@ -1599,7 +1599,7 @@ const bannerData = {
   opacity: 1;
 }
 .video-pagination :deep(.swiper-pagination-bullet-active) {
-  background-color: #29c384;
+  background-color: #1b80a0;
 }
 @media screen and (min-width: 1024px) {
   .video-wrapper {
