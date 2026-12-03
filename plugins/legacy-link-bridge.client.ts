@@ -1,7 +1,7 @@
 /*
  * @Author: 谭洁莹
  * @Date: 2026-11-04 14:08:23
- * @LastEditTime: 2026-12-01 15:36:12
+ * @LastEditTime: 2026-12-03 17:45:28
  * @FilePath: /plugins/legacy-link-bridge.client.ts
  * @Description: 版本过渡方案，劫持指定链接的Nuxt更改为普通加载
  */
@@ -10,6 +10,7 @@ const newVersionPaths = new Set([
   '/cataract/multifocal-lens',
   '/cataract/light-adjustable-lens',
   '/cataract/extended-depth-of-focus-lenses',
+  '/cataract/intraocular-lens-types',
   '/medical-service/cataract',
   '/medical-service/maculopathy',
   '/medical-service/conjunctivitis',
