@@ -310,7 +310,7 @@ const pageNav = ref([
 
 <template>
   <div class="homePage">
-    <!-- <CommonNotice text="由於目前網絡系統正進行緊急維護，我們的 WhatsApp 訊息接收可能會出現延遲或暫時無法連線的情況。建議閣下改用電話查詢、線上對話功能、官方社交平台Inbox或電子預約表格聯絡我們。如有不便之處，敬請見諒。" /> -->
+    <CommonNotice text="為配合本公司周年晚宴活動，希瑪眼科熱線服務將於10/12/2026 下午6時 至 11/12/2026 早上8時暫停服務，如有查詢/預約，可使用 WhatsApp留言 或 電子預約表格聯絡我們。客服團隊將於服務恢復後，盡快與您聯絡。" />
     <div class="mbHomeSwiper">
       <swiper
         :loop="true"

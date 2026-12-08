@@ -1,7 +1,7 @@
 /*
  * @Author: 谭洁莹
  * @Date: 2026-11-04 14:08:23
- * @LastEditTime: 2026-12-03 17:45:28
+ * @LastEditTime: 2026-12-08 16:15:05
  * @FilePath: /plugins/legacy-link-bridge.client.ts
  * @Description: 版本过渡方案，劫持指定链接的Nuxt更改为普通加载
  */
@@ -18,6 +18,10 @@ const newVersionPaths = new Set([
   '/medical-service/diabetic-retinopathy',
   '/eyecmer-ct',
   '/eyecmer-cwb',
+  '/eyecmer-st',
+  '/eyecmer-yl',
+  '/eyecmer-tw',
+  '/eyecmer-tko',
   '/2026/eye-health-ambassador/carolcheng/alexfong',
 ])
 
